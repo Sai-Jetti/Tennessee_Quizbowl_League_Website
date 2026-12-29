@@ -1,0 +1,70 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+        <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="{% static 'style_main.css' %}">
+        {% block extra_css %}{% endblock %}
+        <title>{% block title %}TNQB{% endblock %}</title>
+    </head>
+
+    <body>
+        <header>
+            <!-- Nav bar -->
+            <nav class="navbar">
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'tournaments' %}">Tournaments</a></li>
+                    <li><a href="{% url 'calendar' %}">Calendar</a></li>
+                    <li><a href="{% url 'news' %}">News</a></li>
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a href="{% url 'resources' %}">Resources</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                    <li class="sign-in"><a href="{% url 'sign_in' %}">Sign In</a></li>
+                </ul>
+                <hr id="nav-line">
+            </nav>
+        </header>
+        
+        <main>{% block content %}{% endblock %}</main>
+
+        <footer class="site-footer">
+            <div class="footer-columns">
+                <div class="footer-brand">
+                    <h3>Tennessee Quiz Bowl League</h3>
+                    <p>Spreading pyramidal quiz bowl and effective tournament scheduling across the Volunteer State.</p>
+                    <p><a href="mailto:test@gmail.com">✉️ test@gmail.com</a></p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="{% url 'tournaments' %}">Tournament Schedule</a></li>
+                        <li><a href="{% url 'calendar' %}">Tournament Calendar</a></li>
+                        <li><a href="{% url 'news' %}">News &amp; Announcements</a></li>
+                        <li><a href="{% url 'about' %}">About TNQB</a></li>
+                        <li><a href="{% url 'resources' %}">Study Resources</a></li>
+                        <li><a href="{% url 'contact' %}">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Coaches &amp; Directors</h4>
+                    <ul>
+                        <!-- DJANGO ROLE: show Sign In for guests, Dashboard/Admin for signed-in users -->
+                        <li><a href="{% url 'sign_in' %}">Sign In</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Tennessee Quiz Bowl League.</span>
+                <span>Built for Tennessee academic quiz bowl coaches, teams, and tournament directors.</span>
+            </div>
+        </footer>
+    </body>
+</html>

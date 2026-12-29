@@ -1,0 +1,44 @@
+{% extends "shared.html" %}
+{% load static %}
+
+{% block title %}About — TNQB{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'style_about.css' %}">{% endblock %}
+
+{% block content %}
+            <div id="our_mission_box">
+                <h2> Our Mission </h2>
+                <p class="our_mission_text"> The Tennessee Quiz Bowl League seeks to spread pyramidal quiz bowl and effective tournament scheduling across the Volunteer State.</p>
+                <br>
+                <p class="our_mission_text"> We are a community built around the continuous accumulation of knowledge. We believe in bettering ourselves through learning from the world around us and bettering our community through teaching others the content we have learned.</p>
+                <br>
+                <p class="our_mission_text"> Our mission extends beyond competition. Tennessee Quiz Bowl is dedicated to promoting the general advancement of the activity as a whole. We support the growth of new teams, foster opportunities for players across the state, encourage high-quality academic competition, and work to make quiz bowl accessible to students from all backgrounds.</p>
+            </div>
+
+            <div id="how_to_participate"> 
+                <h2> How Schools Participate </h2>
+                <p class="participate_text">Coaches and faculty sponsors can create an account on this portal to register their school profile, organize competing teams by division, and submit registrations for open TNQB tournaments.</p>
+                <br>
+                <p class="participate_text">New to quiz bowl? Pyramidal quiz bowl features tossup questions that begin with harder clues and progress toward more accessible ones, paired with collaborative three-part bonus questions across history, literature, science, fine arts, and more. Visit our Resources page for practice databases and study tools.</p>
+                
+                <a href="{% url 'tournaments' %}">
+                    <button id="browse_tournament_about">Browse Tournaments</button>
+                </a>
+            </div>
+
+            <div id="dropdown">
+                <h2>New to Pyramidal Quiz Bowl?</h2>
+                <details>
+                    <summary>What are tossups and bonuses?</summary>
+                    <p>Two teams compete head-to-head using a buzzer system. Individual players buzz in on pyramidal tossup questions (starting with deeper clues and moving toward more common ones); answering correctly earns the team a collaborative three-part bonus question.</p>
+                </details>
+
+                <details>
+                    <summary>How do coaches register a team?</summary>
+                    <p>Create a coach account, add your school profile and team(s) on your dashboard, then submit a registration on any open tournament page. Submissions begin in Pending review until confirmed by an administrator.</p>
+                </details>  
+
+                <a href="{% url 'resources' %}">
+                    <button id="resources_about">Explore study resources &rarr;</button>
+                </a>
+            </div>
+{% endblock %}

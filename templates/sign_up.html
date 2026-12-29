@@ -1,0 +1,67 @@
+{% extends "shared.html" %}
+{% load static %}
+
+{% block title %}Create Account — TNQB{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'style_signup.css' %}">{% endblock %}
+
+{% block content %}
+        <div class="auth-page">
+            <div class="auth-card">
+                <span class="auth-eyebrow">TNQB Account Portal</span>
+                <h2>Create Your Account</h2>
+                <p class="auth-subtitle">Select your account type and fill in your details below.</p>
+
+                <form action="" method="post" class="auth-form">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="account_type">Account Type <span class="required-star">*</span></label>
+                        <select id="account_type" name="account_type" required>
+                            <option value="" disabled selected>Select account type...</option>
+                            <option value="student">Student</option>
+                            <option value="coach">Coach</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first_name">First Name <span class="required-star">*</span></label>
+                            <input type="text" id="first_name" name="first_name" placeholder="Jhon" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="last_name">Last Name <span class="required-star">*</span></label>
+                            <input type="text" id="last_name" name="last_name" placeholder="Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username">Username <span class="required-star">*</span></label>
+                        <input type="text" id="username" name="username" placeholder="Jdoe1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email <span class="required-star">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="user@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password1">Password <span class="required-star">*</span></label>
+                        <input type="password" id="password1" name="password1" placeholder="At least 8 characters" minlength="8" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password2">Confirm Password <span class="required-star">*</span></label>
+                        <input type="password" id="password2" name="password2" placeholder="Re-enter your password" minlength="8" required>
+                    </div>
+
+                    <button type="submit" class="auth-submit-btn">Create Account</button>
+                </form>
+
+                <hr class="auth-divider">
+
+                <p class="auth-switch">
+                    Already have an account? <a href="{% url 'sign_in' %}">Sign in here</a>
+                </p>
+            </div>
+        </div>
+{% endblock %}

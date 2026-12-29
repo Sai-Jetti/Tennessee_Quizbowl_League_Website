@@ -1,0 +1,140 @@
+body{
+    background-color: rgb(247, 245, 240);
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main{
+    flex: 1 0 auto;
+}
+
+header{
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar ul{
+    background-color: #10233b;
+    overflow: hidden;
+    text-align: left;
+    margin: 0;
+    padding: 10px 80px;
+    display: flex;
+    align-items: center;
+    list-style: none;
+}
+
+.navbar a{
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    display: block;
+    margin: 0;
+    padding: 8px 14px;
+}
+
+.navbar a:hover, .navbar a.active{
+    background-color: #2d3d53;
+    color: rgb(247, 245, 240);
+    border-radius: 25px;
+}
+
+.navbar li{
+    display: inline-block;
+    position: sticky;
+    font-size: 20px;
+}
+
+nav li.sign-in{
+    margin-left: auto;
+    margin-right: 55px;
+}
+
+#nav-line{
+    background-color: #DC143C;
+    border: none;
+    height: 4.5px;
+    margin: 0;
+}
+
+.site-footer{
+    background-color: #0a1728;
+    color: rgba(255, 255, 255, 0.78);
+    border-top: 3px solid #c98a1c;
+    padding: 48px 8% 32px 8%;
+    margin-top: 40px;
+}
+
+.footer-columns{
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+@media (max-width: 768px){
+    .footer-columns{
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
+
+.footer-brand h3{
+    color: #ffffff;
+    margin: 0 0 10px 0;
+    font-size: 20px;
+}
+
+.footer-brand p{
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 42ch;
+}
+
+.footer-links h4{
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 14px 0;
+}
+
+.footer-links ul{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.site-footer a{
+    color: rgba(255, 255, 255, 0.86);
+    text-decoration: none;
+}
+
+.site-footer a:hover{
+    color: #f6d58e;
+    text-decoration: underline;
+}
+
+.footer-divider{
+    border: none;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.14);
+    margin: 28px 0 20px 0;
+}
+
+.footer-bottom{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.55);
+}
+

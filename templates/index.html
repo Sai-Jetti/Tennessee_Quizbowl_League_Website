@@ -1,0 +1,184 @@
+{% extends "shared.html" %}
+{% load static %}
+{% block title %}Home — TNQBL{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'style_home.css' %}">{% endblock %} 
+{% block content %}
+            <div id="home_banner">
+                <div id="hero_text">
+                    <h1 id="home_title">Academic Quiz Bowl across Tennessee</h1>
+                    <p id="home_decription">The Tennessee Quiz Bowl League seeks to spread pyramidal quiz bowl and effective tournament scheduling across the Volunteer State. Browse upcoming tournaments, manage school teams, and connect with Tennessee's academic quiz bowl community.</p>
+
+                    <!--Need to link button to tournaments-->
+                    <div class="hero-actions">
+                        <a href="{% url 'tournaments' %}">
+                            <button id="browse_tournament">🗓️ Browse Tournaments</button>
+                        </a>
+                        <a href="{% url 'sign_up' %}">
+                            <button id="link_signup">➕ Create an Account</button>
+                        </a>
+                    </div>
+                </div>
+
+                <div id="participation">
+                    <h3>How Coaches Participate</h3>
+
+                    <div class="step">
+                        <span class="circle">1</span>
+                        <div>
+                            <p><b>Create a Coach Account</b></p>
+                            <p class="step-desc">Sign up once to manage your school profile and competing teams.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <span class="circle">2</span>
+                        <div>
+                            <p><b>Register a team for open events</b></p>
+                            <p class="step-desc">Choose a team, add an optional director note, and track review status.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <span class="circle">3</span>
+                        <div>
+                            <p><b>Explore study material</b></p>
+                            <p class="step-desc">Use TNQB’s curated quiz bowl databases and guides on the Resources page.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="home_tournaments">
+                <div class="section-header">
+                    <p id="upcoming_tournament">Upcoming Tournaments</p>
+                    <a href="{% url 'tournaments' %}">
+                        <button id="full_tournament_homepage">View all tournaments</button>
+                    </a>
+                </div>
+
+                <div class="tournament-grid">
+                    <div class="tournament-card">
+                        <div class="card-top">
+                            <div class="date-tile">
+                                <div class="date-month">JAN</div>
+                                <div class="date-day">16</div>
+                                <div class="date-year">2027</div>
+                            </div>
+                            <div class="card-info">
+                                <div class="card-badges">
+                                    <span class="status-pill status-open">Open</span>
+                                    <span class="division-pill">High School</span>
+                                </div>
+                                <h3 class="card-title">Sample Tennessee Invitational</h3>
+                                <p class="card-location">Nashville, TN</p>
+                            </div>
+                        </div>
+
+                        <div class="card-bottom">
+                            <div class="card-meta-row">
+                                <span>Approved field</span>
+                                <span class="card-capacity-text">8 / 20 teams</span>
+                            </div>
+                            <div class="capacity-track">
+                                <div class="capacity-fill" style="width: 40%;"></div>
+                            </div>
+                            <div class="card-meta-row">
+                                <span>Deadline: Jan 10, 5:00 PM</span>
+                                <a href="{% url 'tournaments' %}" class="card-details-link">Details &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                <!--<div class="tournament-grid">-->
+                    <div class="tournament-card">
+                        <div class="card-top">
+                            <div class="date-tile">
+                                <div class="date-month">JAN</div>
+                                <div class="date-day">16</div>
+                                <div class="date-year">2027</div>
+                            </div>
+                            <div class="card-info">
+                                <div class="card-badges">
+                                    <span class="status-pill status-open">Open</span>
+                                    <span class="division-pill">High School</span>
+                                </div>
+                                <h3 class="card-title">Sample Tennessee Invitational</h3>
+                                <p class="card-location">Nashville, TN</p>
+                            </div>
+                        </div>
+
+                        <div class="card-bottom">
+                            <div class="card-meta-row">
+                                <span>Approved field</span>
+                                <span class="card-capacity-text">8 / 20 teams</span>
+                            </div>
+                            <div class="capacity-track">
+                                <div class="capacity-fill" style="width: 40%;"></div>
+                            </div>
+                            <div class="card-meta-row">
+                                <span>Deadline: Jan 10, 5:00 PM</span>
+                                <a href="{% url 'tournaments' %}" class="card-details-link">Details &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+
+                <!--<div class="tournament-grid">-->
+                    <div class="tournament-card">
+                        <div class="card-top">
+                            <div class="date-tile">
+                                <div class="date-month">JAN</div>
+                                <div class="date-day">16</div>
+                                <div class="date-year">2027</div>
+                            </div>
+                            <div class="card-info">
+                                <div class="card-badges">
+                                    <span class="status-pill status-open">Open</span>
+                                    <span class="division-pill">High School</span>
+                                </div>
+                                <h3 class="card-title">Sample Tennessee Invitational</h3>
+                                <p class="card-location">Nashville, TN</p>
+                            </div>
+                        </div>
+
+                        <div class="card-bottom">
+                            <div class="card-meta-row">
+                                <span>Approved field</span>
+                                <span class="card-capacity-text">8 / 20 teams</span>
+                            </div>
+                            <div class="capacity-track">
+                                <div class="capacity-fill" style="width: 40%;"></div>
+                            </div>
+                            <div class="card-meta-row">
+                                <span>Deadline: Jan 10, 5:00 PM</span>
+                                <a href="{% url 'tournaments' %}" class="card-details-link">Details &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </section>
+
+            <section class="home_announcements">
+                <div class="section-header">
+                    <p class="section-title">Recent Announcements</p>
+                    <a href="{% url 'news' %}">
+                        <button id="all_announcements_btn">All Announcements</button>
+                    </a>
+                </div>
+
+                <div class="announcements-grid">
+                    <article class="announcement-card">
+                        <div class="announcement-date">December 20, 2026</div>
+                        <h3 class="announcement-title">Spring Semester Schedule Update</h3>
+                        <p class="announcement-summary">
+                            Registration details and dates for upcoming Tennessee high school and middle school tournaments are now open for coaches to review.
+                        </p>
+                        <a href="{% url 'news' %}" class="card-details-link announcement-read-more">Read announcement &rarr;</a>
+                    </article>
+                </div>
+            </section>
+
+{% endblock %}
+
+        
