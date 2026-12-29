@@ -1,6 +1,39 @@
 {% extends "shared.html" %}
-
+{% load static %}
 {% block title %}Resources — TNQB{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'style_resources.css' %}">{% endblock %}
 
 {% block content %}
+
+<section class="resources-section">
+    <h3 class="resource-category-title">Practice and Study</h3>
+    <div id="practice_and_study_cards" class="resources_grid">
+        <a href="https://www.qbreader.org/" class="resources_link" target="_blank" rel="noopener noreferrer">
+            <h4>QB Reader, Sample</h4>
+            <p>Interactive online quizbowl practice.</p>
+            <p class="resource-url">https://www.qbreader.org/</p>
+        </a>
+        <!-- Button 2 delete after testing-->
+        <a href="https://www.qbreader.org/" class="resources_link" target="_blank" rel="noopener noreferrer">
+            <h4>QB Reader, Sample, delete after testing</h4>
+            <p>Interactive online quizbowl practice.</p>
+            <p class="resource-url">https://www.qbreader.org/</p>
+        </a>
+    </div>
+
+    <h3 class="resource-category-title">Community &amp; Forums</h3>
+    <div id="community_forums_cards" class="resources_grid">
+        <a href="https://www.qbreader.org/" class="resources_link" target="_blank" rel="noopener noreferrer">
+            <h4>QB Reader, Sample</h4>
+            <p>Interactive online quizbowl practice.</p>
+            <p class="resource-url">https://www.qbreader.org/</p>
+        </a>
+        <!-- Button 2 delete after testing-->
+        <a href="https://www.qbreader.org/" class="resources_link" target="_blank" rel="noopener noreferrer">
+            <h4>QB Reader, Sample, delete after testing</h4>
+            <p>Interactive online quizbowl practice.</p>
+            <p class="resource-url">https://www.qbreader.org/</p>
+        </a>
+    </div>
+</section>
 {% endblock %}
