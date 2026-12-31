@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block title %}About — TNQB{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'style_about.css' %}">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'style_about.css' %}?v=2">{% endblock %}
 
 {% block content %}
             <div id="our_mission_box">
@@ -24,6 +24,31 @@
                     <button id="browse_tournament_about">Browse Tournaments</button>
                 </a>
             </div>
+            <section id="board_members">
+                <h2>Board Members</h2>
+                <div class="board-grid">
+                    <div class="board-card">
+                        <div class="board-avatar">JD</div>
+                        <h3>Member Name</h3>
+                        <span class="board-role">President</span>
+                        <p class="board-bio">Short bio or school/league responsibilities go here.</p>
+                    </div>
+
+                    <div class="board-card">
+                        <div class="board-avatar">AB</div>
+                        <h3>Member Name</h3>
+                        <span class="board-role">Tournament Director</span>
+                        <p class="board-bio">Short bio or school/league responsibilities go here.</p>
+                    </div>
+
+                    <div class="board-card">
+                        <div class="board-avatar">CD</div>
+                        <h3>Member Name</h3>
+                        <span class="board-role">Secretary &amp; Outreach</span>
+                        <p class="board-bio">Short bio or school/league responsibilities go here.</p>
+                    </div>
+                </div>
+            </section>
 
             <div id="dropdown">
                 <h2>New to Pyramidal Quiz Bowl?</h2>

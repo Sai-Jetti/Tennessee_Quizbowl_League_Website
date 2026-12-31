@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
+from django.contrib.auth.forms import UserCreationForm
 
 # Create your views here.
 
@@ -12,7 +13,24 @@ def tournaments(request):
     return render(request, 'tournaments.html')
 
 def sign_up(request):
-    return render(request, 'sign_up.html')
+    if request.method == "POST":
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save(commit=False)
+            user.first_name = request.POST.get('first_name', '').strip()
+            user.last_name = request.POST.get('last_name', '').strip()
+            user.email = request.POST.get('email', '').strip()
+            user.save()
+            login(request, user)
+            messages.success(request, 'Account created! Welcome to TNQB.')
+            return redirect("home")
+        else:
+            for error_list in form.errors.values():
+                for error in error_list:
+                    messages.error(request, error)
+    else:
+        form = UserCreationForm()
+    return render(request, 'sign_up.html', {"form":form})
 
 def sign_in(request):
     if request.method == 'POST':

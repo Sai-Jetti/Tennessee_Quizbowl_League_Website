@@ -8,40 +8,29 @@
         <div class="auth-page">
             <div class="auth-card">
                 <span class="auth-eyebrow">TNQB Account Portal</span>
-                <h2>Create Your Account</h2>
-                <p class="auth-subtitle">Select your account type and fill in your details below.</p>
-
-                <form action="" method="post" class="auth-form">
+                <h2>Create Your Coach Account</h2>
+                <form action="{% url 'sign_up' %}" method="post" class="auth-form">
                     {% csrf_token %}
-                    <div class="form-group">
-                        <label for="account_type">Account Type <span class="required-star">*</span></label>
-                        <select id="account_type" name="account_type" required>
-                            <option value="" disabled selected>Select account type...</option>
-                            <option value="student">Student</option>
-                            <option value="coach">Coach</option>
-                        </select>
-                    </div>
-
                     <div class="form-row">
                         <div class="form-group">
                             <label for="first_name">First Name <span class="required-star">*</span></label>
-                            <input type="text" id="first_name" name="first_name" placeholder="Jhon" required>
+                            <input type="text" id="first_name" name="first_name" placeholder="Jhon" value="{{ request.POST.first_name|default:'' }}" required>
                         </div>
 
                         <div class="form-group">
                             <label for="last_name">Last Name <span class="required-star">*</span></label>
-                            <input type="text" id="last_name" name="last_name" placeholder="Doe" required>
+                            <input type="text" id="last_name" name="last_name" placeholder="Doe" value="{{ request.POST.last_name|default:'' }}" required>
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label for="username">Username <span class="required-star">*</span></label>
-                        <input type="text" id="username" name="username" placeholder="Jdoe1" required>
+                        <input type="text" id="username" name="username" placeholder="Jdoe1" value="{{ request.POST.username|default:'' }}" required>
                     </div>
 
                     <div class="form-group">
                         <label for="email">Email <span class="required-star">*</span></label>
-                        <input type="email" id="email" name="email" placeholder="user@example.com" required>
+                        <input type="email" id="email" name="email" placeholder="user@example.com" value="{{ request.POST.email|default:'' }}" required>
                     </div>
 
                     <div class="form-group">
