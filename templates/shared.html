@@ -5,7 +5,7 @@
         <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="{% static 'style_main.css' %}">
+        <link rel="stylesheet" href="{% static 'style_main.css' %}?v=3">
         {% block extra_css %}{% endblock %}
         <title>{% block title %}TNQB{% endblock %}</title>
     </head>
@@ -22,7 +22,11 @@
                     <li><a href="{% url 'about' %}">About</a></li>
                     <li><a href="{% url 'resources' %}">Resources</a></li>
                     <li><a href="{% url 'contact' %}">Contact</a></li>
+                    {% if user.is_authenticated %}
+                    <li class="sign-in"><a href="{% url 'sign_out' %}">Logout</a></li>
+                    {% else %}
                     <li class="sign-in"><a href="{% url 'sign_in' %}">Sign In</a></li>
+                    {% endif %}
                 </ul>
                 <hr id="nav-line">
             </nav>
@@ -77,5 +81,17 @@
                 <span>Built for Tennessee academic quiz bowl coaches, teams, and tournament directors.</span>
             </div>
         </footer>
+
+        {% if messages %}
+            <script>
+                setTimeout(function () {
+                    const flash = document.querySelector('.flash-messages');
+                    if (flash) {
+                        flash.style.opacity = '0';
+                        setTimeout(function () { flash.remove(); }, 300);
+                    }
+                }, 1500);
+            </script>
+        {% endif %}
     </body>
 </html>

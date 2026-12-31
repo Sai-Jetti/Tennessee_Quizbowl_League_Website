@@ -30,6 +30,12 @@ def sign_in(request):
     else:
         return render(request, 'sign_in.html')
 
+def sign_out(request):
+    logout(request)
+    messages.success(request, ('You were successfully logged out.'))
+    return redirect(home)
+
+
 def resources(request):
     return render(request, 'resources.html')
 
