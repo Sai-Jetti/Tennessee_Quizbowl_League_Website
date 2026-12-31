@@ -138,3 +138,62 @@ nav li.sign-in{
     color: rgba(255, 255, 255, 0.55);
 }
 
+/* Flash / Alert Messages */
+.flash-messages{
+    padding: 16px 8% 0 8%;
+    display: grid;
+    gap: 10px;
+}
+
+.flash-alert{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: 1px solid #d9d2c5;
+    border-left: 4px solid #10233b;
+    background-color: #ffffff;
+    color: #10233b;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 2px 10px rgba(16, 35, 59, 0.06);
+}
+
+.flash-alert.flash-error{
+    background-color: #fdf2f3;
+    border-color: #f1c8ce;
+    border-left-color: #a62639;
+    color: #7d1928;
+}
+
+.flash-alert.flash-success{
+    background-color: #f0f9f4;
+    border-color: #bfe3ce;
+    border-left-color: #1f7a4c;
+    color: #155736;
+}
+
+.flash-alert.flash-warning{
+    background-color: #fef9ee;
+    border-color: #f3dfb3;
+    border-left-color: #c98a1c;
+    color: #7c5209;
+}
+
+.flash-close{
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+    opacity: 0.65;
+}
+
+.flash-close:hover{
+    opacity: 1;
+}
+

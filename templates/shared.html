@@ -27,6 +27,17 @@
                 <hr id="nav-line">
             </nav>
         </header>
+
+        {% if messages %}
+            <div class="flash-messages">
+                {% for message in messages %}
+                    <div class="flash-alert flash-{{ message.tags }}" role="alert">
+                        <span>{{ message }}</span>
+                        <button type="button" class="flash-close" onclick="this.parentElement.remove()" aria-label="Close">&times;</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
         
         <main>{% block content %}{% endblock %}</main>
 
