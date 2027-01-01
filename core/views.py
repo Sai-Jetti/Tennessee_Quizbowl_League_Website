@@ -3,8 +3,9 @@ from django.http import HttpResponse
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth.forms import UserCreationForm
-
+from django.contrib.auth.decorators import login_required, user_passes_test
 # Create your views here.
+
 
 def home(request):
     return render(request, 'index.html')
@@ -69,4 +70,10 @@ def calander(request):
 def news(request):
     return render(request, 'news.html')
 
+@login_required
+def coach_dashboard(request):
+    return render(request, 'coach_dashboard.html' )
 
+@user_passes_test(lambda u: u.is_superuser)
+def admin_dashboard(request):
+    return render(request, 'admin_dashboard.html')

@@ -5,7 +5,7 @@
         <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="{% static 'style_main.css' %}?v=3">
+        <link rel="stylesheet" href="{% static 'style_main.css' %}?v=10">
         {% block extra_css %}{% endblock %}
         <title>{% block title %}TNQB{% endblock %}</title>
     </head>
@@ -15,17 +15,28 @@
             <!-- Nav bar -->
             <nav class="navbar">
                 <ul>
-                    <li><a href="{% url 'home' %}">Home</a></li>
-                    <li><a href="{% url 'tournaments' %}">Tournaments</a></li>
-                    <li><a href="{% url 'calendar' %}">Calendar</a></li>
-                    <li><a href="{% url 'news' %}">News</a></li>
-                    <li><a href="{% url 'about' %}">About</a></li>
-                    <li><a href="{% url 'resources' %}">Resources</a></li>
-                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                    <li><a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+                    <li><a href="{% url 'tournaments' %}" class="{% if request.resolver_match.url_name == 'tournaments' %}active{% endif %}">Tournaments</a></li>
+                    <li><a href="{% url 'calendar' %}" class="{% if request.resolver_match.url_name == 'calendar' %}active{% endif %}">Calendar</a></li>
+                    <li><a href="{% url 'news' %}" class="{% if request.resolver_match.url_name == 'news' %}active{% endif %}">News</a></li>
+                    <li><a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
+                    <li><a href="{% url 'resources' %}" class="{% if request.resolver_match.url_name == 'resources' %}active{% endif %}">Resources</a></li>
+                    <li><a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
+
+                    <li class="nav-spacer" aria-hidden="true"></li>
+
                     {% if user.is_authenticated %}
-                    <li class="sign-in"><a href="{% url 'sign_out' %}">Logout</a></li>
+                        <li><a href="{% url 'coach_dashboard' %}" class="nav-coach-btn {% if request.resolver_match.url_name == 'coach_dashboard' %}active{% endif %}">Coach Dashboard</a></li>
+                    {% endif %}
+
+                    {% if user.is_superuser %}
+                        <li><a href="{% url 'admin_dashboard' %}" class="nav-coach-btn {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">Admin Portal</a></li>
+                    {% endif %}
+
+                    {% if user.is_authenticated %}
+                        <li class="sign-in"><a href="{% url 'sign_out' %}">Logout</a></li>
                     {% else %}
-                    <li class="sign-in"><a href="{% url 'sign_in' %}">Sign In</a></li>
+                        <li class="sign-in"><a href="{% url 'sign_in' %}" class="{% if request.resolver_match.url_name == 'sign_in' or request.resolver_match.url_name == 'sign_up' %}active{% endif %}">Sign In</a></li>
                     {% endif %}
                 </ul>
                 <hr id="nav-line">

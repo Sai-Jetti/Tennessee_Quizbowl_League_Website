@@ -36,9 +36,15 @@ header{
     padding: 8px 14px;
 }
 
-.navbar a:hover, .navbar a.active{
+.navbar a:hover{
     background-color: #2d3d53;
     color: rgb(247, 245, 240);
+    border-radius: 25px;
+}
+
+.navbar a.active{
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
     border-radius: 25px;
 }
 
@@ -48,8 +54,48 @@ header{
     font-size: 20px;
 }
 
-nav li.sign-in{
+.navbar li.nav-spacer{
     margin-left: auto;
+}
+
+.navbar a.nav-coach-btn{
+    background-color: transparent;
+    color: #ffffff;
+    border: 1.5px solid #ffffff;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 7px 14px;
+    margin-right: 10px;
+}
+
+.navbar a.nav-coach-btn:hover,
+.navbar a.nav-coach-btn.active{
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-radius: 6px;
+}
+
+.navbar a.nav-admin-btn{
+    background-color: #d99b26;
+    color: #10233b;
+    border: 1.5px solid #d99b26;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 7px 14px;
+    margin-right: 10px;
+}
+
+.navbar a.nav-admin-btn:hover,
+.navbar a.nav-admin-btn.active{
+    background-color: #c48718;
+    border-color: #c48718;
+    color: #10233b;
+    border-radius: 6px;
+}
+
+nav li.sign-in{
     margin-right: 55px;
 }
 

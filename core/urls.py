@@ -14,6 +14,8 @@ urlpatterns = [
     path("sign-in/", views.sign_in, name="sign_in"),
     path("sign-up/", views.sign_up, name="sign_up"),
     path("sign_out/", views.sign_out, name="sign_out"),
+    path("coach_dashboard/", views.coach_dashboard, name="coach_dashboard"),
+    path("admin_dashboard/", views.admin_dashboard, name="admin_dashboard"),
     path(
         "password-reset/",
         CustomPasswordResetView.as_view(),
