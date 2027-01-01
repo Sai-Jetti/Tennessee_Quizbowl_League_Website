@@ -18,6 +18,8 @@ urlpatterns = [
     path("admin_dashboard/", views.admin_dashboard, name="admin_dashboard"),
     path("coach_add_school/", views.coach_add_school, name="coach_add_school"),
     path("coach_add_team/", views.coach_add_team, name="coach_add_team"),
+    path("add_tournament/", views.add_tournament, name="add_tournament"),
+    path("add_news/", views.add_news, name="add_news"),
     path(
         "password-reset/",
         CustomPasswordResetView.as_view(),

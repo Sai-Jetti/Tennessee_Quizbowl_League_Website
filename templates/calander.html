@@ -1,6 +1,124 @@
 {% extends "shared.html" %}
+{% load static %}
 
 {% block title %}Calendar — TNQB{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'style_calendar.css' %}">{% endblock %}
 
 {% block content %}
+<section class="calendar-page">
+    <div class="calendar-top">
+        <div>
+            <h2>Tournament Calendar</h2>
+            <p class="calendar-subtitle">View upcoming Tennessee Quiz Bowl League tournament dates at a glance.</p>
+        </div>
+
+        <div class="calendar-controls">
+            <a href="#" class="cal-nav-btn">&larr; Prev</a>
+            <span class="cal-current-month">January 2027</span>
+            <a href="#" class="cal-nav-btn">Next &rarr;</a>
+        </div>
+    </div>
+
+    <div class="calendar-card">
+        <div class="calendar-weekdays">
+            <div>Sun</div>
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+        </div>
+
+        <div class="calendar-grid">
+            <div class="cal-day cal-muted"><span class="day-num">27</span></div>
+            <div class="cal-day cal-muted"><span class="day-num">28</span></div>
+            <div class="cal-day cal-muted"><span class="day-num">29</span></div>
+            <div class="cal-day cal-muted"><span class="day-num">30</span></div>
+            <div class="cal-day cal-muted"><span class="day-num">31</span></div>
+            <div class="cal-day cal-today"><span class="day-num">1</span></div>
+            <div class="cal-day"><span class="day-num">2</span></div>
+
+            <div class="cal-day"><span class="day-num">3</span></div>
+            <div class="cal-day"><span class="day-num">4</span></div>
+            <div class="cal-day"><span class="day-num">5</span></div>
+            <div class="cal-day"><span class="day-num">6</span></div>
+            <div class="cal-day"><span class="day-num">7</span></div>
+            <div class="cal-day"><span class="day-num">8</span></div>
+            <div class="cal-day"><span class="day-num">9</span></div>
+
+            <div class="cal-day">
+                <span class="day-num">10</span>
+                <span class="cal-event event-deadline">Sample Inv. Deadline</span>
+            </div>
+            <div class="cal-day"><span class="day-num">11</span></div>
+            <div class="cal-day"><span class="day-num">12</span></div>
+            <div class="cal-day"><span class="day-num">13</span></div>
+            <div class="cal-day"><span class="day-num">14</span></div>
+            <div class="cal-day"><span class="day-num">15</span></div>
+            <div class="cal-day">
+                <span class="day-num">16</span>
+                <a href="{% url 'tournaments' %}" class="cal-event event-open">Sample Tennessee Invitational</a>
+            </div>
+
+            <div class="cal-day"><span class="day-num">17</span></div>
+            <div class="cal-day"><span class="day-num">18</span></div>
+            <div class="cal-day"><span class="day-num">19</span></div>
+            <div class="cal-day"><span class="day-num">20</span></div>
+            <div class="cal-day"><span class="day-num">21</span></div>
+            <div class="cal-day"><span class="day-num">22</span></div>
+            <div class="cal-day"><span class="day-num">23</span></div>
+
+            <div class="cal-day"><span class="day-num">24</span></div>
+            <div class="cal-day"><span class="day-num">25</span></div>
+            <div class="cal-day"><span class="day-num">26</span></div>
+            <div class="cal-day"><span class="day-num">27</span></div>
+            <div class="cal-day"><span class="day-num">28</span></div>
+            <div class="cal-day"><span class="day-num">29</span></div>
+            <div class="cal-day">
+                <span class="day-num">30</span>
+                <span class="cal-event event-deadline">MS Classic Deadline</span>
+            </div>
+
+            <div class="cal-day"><span class="day-num">31</span></div>
+            <div class="cal-day cal-muted"><span class="day-num">1</span></div>
+            <div class="cal-day cal-muted"><span class="day-num">2</span></div>
+            <div class="cal-day cal-muted"><span class="day-num">3</span></div>
+            <div class="cal-day cal-muted"><span class="day-num">4</span></div>
+            <div class="cal-day cal-muted"><span class="day-num">5</span></div>
+            <div class="cal-day cal-muted"><span class="day-num">6</span></div>
+        </div>
+    </div>
+
+    <div class="calendar-legend">
+        <span><i class="legend-dot dot-open"></i> Open Tournament</span>
+        <span><i class="legend-dot dot-deadline"></i> Registration Deadline</span>
+        <span><i class="legend-dot dot-closed"></i> Closed / Full</span>
+    </div>
+
+    <div class="month-events-box">
+        <div class="month-events-header">
+            <h3>Events in January 2027</h3>
+            <a href="{% url 'tournaments' %}">View All Tournaments &rarr;</a>
+        </div>
+
+        <div class="month-event-row">
+            <span class="event-date-badge">Jan 10</span>
+            <span class="event-name">Registration Deadline — Sample Tennessee Invitational</span>
+            <span class="event-tag tag-deadline">Deadline</span>
+        </div>
+
+        <div class="month-event-row">
+            <span class="event-date-badge">Jan 16</span>
+            <span class="event-name">Sample Tennessee Invitational &bull; Nashville, TN (High School)</span>
+            <span class="event-tag tag-open">Open</span>
+        </div>
+
+        <div class="month-event-row">
+            <span class="event-date-badge">Jan 30</span>
+            <span class="event-name">Registration Deadline — Volunteer State Middle School Classic</span>
+            <span class="event-tag tag-deadline">Deadline</span>
+        </div>
+    </div>
+</section>
 {% endblock %}

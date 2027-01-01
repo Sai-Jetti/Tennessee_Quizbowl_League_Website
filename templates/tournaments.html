@@ -1,6 +1,179 @@
 {% extends "shared.html" %}
+{% load static %}
 
 {% block title %}Tournaments — TNQB{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'style_tournaments.css' %}?v=2">{% endblock %}
 
 {% block content %}
+<section class="tournaments-page">
+    <div class="tournaments-top">
+        <div>
+            <h2>Tournaments</h2>
+            <p class="tournaments-subtitle">Browse upcoming and past Tennessee Quiz Bowl League tournaments.</p>
+        </div>
+
+        {% if user.is_superuser %}
+            <a href="{% url 'add_tournament' %}" class="add-tournament-btn">+ Add Tournament</a>
+        {% endif %}
+    </div>
+
+    <form method="get" action="{% url 'tournaments' %}" class="tournaments-filters">
+        <input type="text" name="q" placeholder="Search tournament or city...">
+        <select name="division">
+            <option value="">All Divisions</option>
+            <option value="HS">High School</option>
+            <option value="MS">Middle School</option>
+            <option value="OPEN">Open</option>
+        </select>
+        <select name="status">
+            <option value="">All Statuses</option>
+            <option value="Open">Open</option>
+            <option value="Closed">Closed</option>
+            <option value="Completed">Completed</option>
+        </select>
+        <button type="submit" class="filter-btn">Filter</button>
+    </form>
+
+    <div class="tournaments-section-block">
+        <h3 class="section-label">Upcoming Tournaments</h3>
+
+        <div class="tournament-grid">
+            <div class="tournament-card">
+                <div class="card-top">
+                    <div class="date-tile">
+                        <div class="date-month">JAN</div>
+                        <div class="date-day">16</div>
+                        <div class="date-year">2027</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-badges">
+                            <span class="status-pill status-open">Open</span>
+                            <span class="division-pill">High School</span>
+                        </div>
+                        <h4 class="card-title">Sample Tennessee Invitational</h4>
+                        <p class="card-location">Nashville, TN &bull; NAQT Set</p>
+                    </div>
+                </div>
+
+                <p class="card-desc">Standard pyramidal tournament with 5 preliminary rounds and playoff brackets.</p>
+
+                <div class="card-bottom">
+                    <div class="card-meta-row">
+                        <span>Registered field</span>
+                        <span class="card-capacity-text">8 / 20 teams</span>
+                    </div>
+                    <div class="capacity-track">
+                        <div class="capacity-fill" style="width: 40%;"></div>
+                    </div>
+                    <div class="card-meta-row">
+                        <span>Deadline: Jan 10, 2027 &bull; Fee: $85/team</span>
+                        <a href="{% url 'coach_dashboard' %}" class="card-register-link">Register &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tournament-card">
+                <div class="card-top">
+                    <div class="date-tile">
+                        <div class="date-month">FEB</div>
+                        <div class="date-day">6</div>
+                        <div class="date-year">2027</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-badges">
+                            <span class="status-pill status-open">Open</span>
+                            <span class="division-pill">Middle School</span>
+                        </div>
+                        <h4 class="card-title">Volunteer State Middle School Classic</h4>
+                        <p class="card-location">Oak Ridge, TN &bull; ACF Mirror</p>
+                    </div>
+                </div>
+
+                <p class="card-desc">Beginner-friendly middle school tournament featuring buzzer training and lunch break.</p>
+
+                <div class="card-bottom">
+                    <div class="card-meta-row">
+                        <span>Registered field</span>
+                        <span class="card-capacity-text">12 / 16 teams</span>
+                    </div>
+                    <div class="capacity-track">
+                        <div class="capacity-fill" style="width: 75%;"></div>
+                    </div>
+                    <div class="card-meta-row">
+                        <span>Deadline: Jan 30, 2027 &bull; Fee: $70/team</span>
+                        <a href="{% url 'coach_dashboard' %}" class="card-register-link">Register &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tournament-card">
+                <div class="card-top">
+                    <div class="date-tile">
+                        <div class="date-month">FEB</div>
+                        <div class="date-day">27</div>
+                        <div class="date-year">2027</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-badges">
+                            <span class="status-pill status-closed">Closed</span>
+                            <span class="division-pill">Open</span>
+                        </div>
+                        <h4 class="card-title">East Tennessee Winter Open</h4>
+                        <p class="card-location">Knoxville, TN &bull; Housewrite</p>
+                    </div>
+                </div>
+
+                <p class="card-desc">Full-day open division tournament. Field has reached maximum team capacity.</p>
+
+                <div class="card-bottom">
+                    <div class="card-meta-row">
+                        <span>Registered field</span>
+                        <span class="card-capacity-text">24 / 24 teams</span>
+                    </div>
+                    <div class="capacity-track">
+                        <div class="capacity-fill capacity-full" style="width: 100%;"></div>
+                    </div>
+                    <div class="card-meta-row">
+                        <span>Deadline: Feb 20, 2027 &bull; Fee: $90/team</span>
+                        <span class="card-closed-text">Field Full</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tournaments-section-block">
+        <h3 class="section-label">Past Tournaments</h3>
+
+        <div class="past-table-wrap">
+            <table class="past-table">
+                <thead>
+                    <tr>
+                        <th>Tournament</th>
+                        <th>Date</th>
+                        <th>Location</th>
+                        <th>Division</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>TNQB Fall Kickoff</td>
+                        <td>Oct 17, 2026</td>
+                        <td>Murfreesboro, TN</td>
+                        <td>High School</td>
+                        <td><span class="status-pill status-completed">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td>Mid-South November Invitational</td>
+                        <td>Nov 14, 2026</td>
+                        <td>Memphis, TN</td>
+                        <td>Middle School</td>
+                        <td><span class="status-pill status-completed">Completed</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
 {% endblock %}

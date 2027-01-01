@@ -1,0 +1,89 @@
+{% extends "shared.html" %}
+{% load static %}
+
+{% block title %}Add Tournament — TNQB{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'style_coachdashboard.css' %}?v=8">{% endblock %}
+
+{% block content %}
+<div class="coach-form-page">
+    <div class="coach-form-card coach-form-card-wide">
+        <a href="{% url 'tournaments' %}" class="back-link">&larr; Back to Tournaments</a>
+        <span class="coach-form-eyebrow">Admin Portal</span>
+        <h2>Add a Tournament</h2>
+        <p class="coach-form-subtitle">Create a new Tennessee Quiz Bowl League tournament listing.</p>
+
+        <form action="{% url 'add_tournament' %}" method="post" class="coach-form">
+            {% csrf_token %}
+            <div class="coach-form-group">
+                <label for="tournament_name">Tournament Name <span class="required-star">*</span></label>
+                <input type="text" id="tournament_name" name="tournament_name" placeholder="e.g., Sample Tennessee Invitational" maxlength="200" required>
+            </div>
+
+            <div class="coach-form-row">
+                <div class="coach-form-group">
+                    <label for="tournament_date">Tournament Date <span class="required-star">*</span></label>
+                    <input type="date" id="tournament_date" name="tournament_date" required>
+                </div>
+
+                <div class="coach-form-group">
+                    <label for="tournament_registration_deadline">Registration Deadline</label>
+                    <input type="date" id="tournament_registration_deadline" name="tournament_registration_deadline">
+                </div>
+            </div>
+
+            <div class="coach-form-group">
+                <label for="tournament_location">Location <span class="required-star">*</span></label>
+                <input type="text" id="tournament_location" name="tournament_location" placeholder="e.g., Nashville, TN" maxlength="200" required>
+            </div>
+
+            <div class="coach-form-row">
+                <div class="coach-form-group">
+                    <label for="tournament_division">Division <span class="required-star">*</span></label>
+                    <select id="tournament_division" name="tournament_division" required>
+                        <option value="" disabled selected>Select a division</option>
+                        <option value="HS">High School</option>
+                        <option value="MS">Middle School</option>
+                        <option value="OPEN">Open</option>
+                    </select>
+                </div>
+
+                <div class="coach-form-group">
+                    <label for="tournament_status">Status <span class="required-star">*</span></label>
+                    <select id="tournament_status" name="tournament_status" required>
+                        <option value="Open" selected>Open</option>
+                        <option value="Closed">Closed</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="coach-form-row">
+                <div class="coach-form-group">
+                    <label for="tournament_format">Question Set / Format</label>
+                    <input type="text" id="tournament_format" name="tournament_format" placeholder="e.g., NAQT Set, ACF Mirror" maxlength="200">
+                </div>
+
+                <div class="coach-form-group">
+                    <label for="tournament_max_teams">Max Teams</label>
+                    <input type="number" id="tournament_max_teams" name="tournament_max_teams" placeholder="e.g., 20" min="1">
+                </div>
+            </div>
+
+            <div class="coach-form-group">
+                <label for="tournament_entry_fee">Entry Fee</label>
+                <input type="text" id="tournament_entry_fee" name="tournament_entry_fee" placeholder="e.g., $85/team" maxlength="50">
+            </div>
+
+            <div class="coach-form-group">
+                <label for="tournament_description">Description</label>
+                <textarea id="tournament_description" name="tournament_description" rows="4" maxlength="350" placeholder="Short overview of schedule, rounds, and tournament notes..."></textarea>
+            </div>
+
+            <div class="coach-form-actions">
+                <button type="submit" class="coach-submit-btn">Create Tournament</button>
+                <a href="{% url 'tournaments' %}" class="coach-cancel-btn">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,6 +1,69 @@
 {% extends "shared.html" %}
+{% load static %}
 
 {% block title %}News — TNQB{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'style_news.css' %}">{% endblock %}
 
 {% block content %}
+<section class="news-page">
+    <div class="news-top">
+        <div>
+            <h2>News &amp; Announcements</h2>
+            <p class="news-subtitle">League updates, tournament recaps, and important notices for Tennessee coaches.</p>
+        </div>
+
+        {% if user.is_superuser %}
+            <a href="{% url 'add_news' %}" class="add-news-btn">+ Add News Post</a>
+        {% endif %}
+    </div>
+
+    {% if user.is_authenticated and not user.is_superuser %}
+        <div class="coach-notice-bar">
+            <span>Signed in as a coach &mdash; ready to register teams for newly announced events?</span>
+            <a href="{% url 'coach_dashboard' %}">Go to Coach Dashboard &rarr;</a>
+        </div>
+    {% endif %}
+
+    <div class="news-list">
+        <article class="news-card">
+            <div class="news-card-meta">
+                <span class="news-date">January 1, 2027</span>
+            </div>
+
+            <h3 class="news-title">Spring 2027 Tennessee Quiz Bowl Schedule Released</h3>
+            <p class="news-summary">Registration is now open for the January and February High School and Middle School invitationals across Nashville, Oak Ridge, and Knoxville.</p>
+            <p class="news-body">Coaches can log into their Coach Dashboard to create school profiles, build team rosters, and submit tournament registrations. Pending entries will be reviewed and confirmed by league administrators prior to each event.</p>
+
+            {% if user.is_superuser %}
+                <div class="news-admin-actions">
+                    <a href="#" class="news-edit-btn">Edit Post</a>
+                    <form method="post" action="">
+                        {% csrf_token %}
+                        <button type="submit" class="news-delete-btn">Delete</button>
+                    </form>
+                </div>
+            {% endif %}
+        </article>
+
+        <article class="news-card">
+            <div class="news-card-meta">
+                <span class="news-date">December 15, 2026</span>
+            </div>
+
+            <h3 class="news-title">New Practice &amp; Study Resources Added</h3>
+            <p class="news-summary">Updated links to QB Reader, Quizbowl Packets, and HSQuizBowl Forums are now available on the Resources page.</p>
+            <p class="news-body">Whether your team is preparing for its first middle school tournament or competing for a state championship, check out our curated study tools and packet archives to practice pyramidal tossups and bonuses.</p>
+
+            {% if user.is_superuser %}
+                <div class="news-admin-actions">
+                    <a href="#" class="news-edit-btn">Edit Post</a>
+                    <form method="post" action="">
+                        {% csrf_token %}
+                        <button type="submit" class="news-delete-btn">Delete</button>
+                    </form>
+                </div>
+            {% endif %}
+        </article>
+    </div>
+</section>
 {% endblock %}

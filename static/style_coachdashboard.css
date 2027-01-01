@@ -299,8 +299,25 @@ main {
   color: #a62639;
 }
 
+.coach-form-card-wide {
+  max-width: 640px;
+}
+
+.coach-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 600px) {
+  .coach-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 .coach-form-group input,
-.coach-form-group select {
+.coach-form-group select,
+.coach-form-group textarea {
   width: 100%;
   box-sizing: border-box;
   padding: 11px 13px;
@@ -313,8 +330,13 @@ main {
   transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.coach-form-group textarea {
+  resize: vertical;
+}
+
 .coach-form-group input:focus,
-.coach-form-group select:focus {
+.coach-form-group select:focus,
+.coach-form-group textarea:focus {
   outline: none;
   border-color: #10233b;
   background-color: #ffffff;
@@ -358,4 +380,24 @@ main {
 .coach-cancel-btn:hover {
   border-color: #10233b;
   color: #10233b;
+}
+
+.coach-checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.coach-checkbox-group input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #10233b;
+  cursor: pointer;
+}
+
+.coach-checkbox-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #10233b;
+  cursor: pointer;
 }

@@ -1,0 +1,39 @@
+{% extends "shared.html" %}
+{% load static %}
+
+{% block title %}Add News Post — TNQB{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'style_coachdashboard.css' %}?v=9">{% endblock %}
+
+{% block content %}
+<div class="coach-form-page">
+    <div class="coach-form-card coach-form-card-wide">
+        <a href="{% url 'news' %}" class="back-link">&larr; Back to News</a>
+        <span class="coach-form-eyebrow">Admin Portal</span>
+        <h2>Add News Post</h2>
+        <p class="coach-form-subtitle">Publish an announcement for Tennessee Quiz Bowl coaches.</p>
+
+        <form action="{% url 'add_news' %}" method="post" class="coach-form">
+            {% csrf_token %}
+            <div class="coach-form-group">
+                <label for="news_title">Title <span class="required-star">*</span></label>
+                <input type="text" id="news_title" name="news_title" placeholder="e.g., Spring 2027 Schedule Released" maxlength="200" required>
+            </div>
+
+            <div class="coach-form-group">
+                <label for="news_summary">Summary</label>
+                <input type="text" id="news_summary" name="news_summary" placeholder="Short 1–2 sentence preview..." maxlength="350">
+            </div>
+
+            <div class="coach-form-group">
+                <label for="news_content">Content <span class="required-star">*</span></label>
+                <textarea id="news_content" name="news_content" rows="6" placeholder="Write the full announcement here..." required></textarea>
+            </div>
+
+            <div class="coach-form-actions">
+                <button type="submit" class="coach-submit-btn">Publish News Post</button>
+                <a href="{% url 'news' %}" class="coach-cancel-btn">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

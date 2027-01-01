@@ -83,3 +83,11 @@ def coach_add_school(request):
 
 def coach_add_team(request):
     return render(request, 'coach_add_team.html')
+
+@user_passes_test(lambda u: u.is_superuser)
+def add_tournament(request):
+    return render(request, 'add_tournament.html')
+
+@user_passes_test(lambda u: u.is_superuser)
+def add_news(request):
+    return render(request, 'add_news.html')
