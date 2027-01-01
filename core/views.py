@@ -77,3 +77,9 @@ def coach_dashboard(request):
 @user_passes_test(lambda u: u.is_superuser)
 def admin_dashboard(request):
     return render(request, 'admin_dashboard.html')
+
+def coach_add_school(request):
+    return render(request, 'coach_add_school.html')
+
+def coach_add_team(request):
+    return render(request, 'coach_add_team.html')

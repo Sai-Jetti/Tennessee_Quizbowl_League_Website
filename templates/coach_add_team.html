@@ -1,0 +1,39 @@
+{% extends "shared.html" %}
+{% load static %}
+
+{% block title %}Add Team — TNQB{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'style_coachdashboard.css' %}?v=7">{% endblock %}
+
+{% block content %}
+<div class="coach-form-page">
+    <div class="coach-form-card">
+        <a href="{% url 'coach_dashboard' %}" class="back-link">&larr; Back to Coach Dashboard</a>
+        <span class="coach-form-eyebrow">Coach Portal</span>
+        <h2>Add a Team</h2>
+        <p class="coach-form-subtitle">Create a competing team for your school before registering for tournaments.</p>
+
+        <form action="{% url 'coach_add_team' %}" method="post" class="coach-form">
+            {% csrf_token %}
+            <div class="coach-form-group">
+                <label for="team_name">Team Name <span class="required-star">*</span></label>
+                <input type="text" id="team_name" name="team_name" placeholder="e.g., Oak Ridge A" required>
+            </div>
+
+            <div class="coach-form-group">
+                <label for="teams_division">Division <span class="required-star">*</span></label>
+                <select id="teams_division" name="teams_division" required>
+                    <option value="" disabled selected>Select a division</option>
+                    <option value="HS">High School</option>
+                    <option value="MS">Middle School</option>
+                    <option value="OPEN">Open</option>
+                </select>
+            </div>
+
+            <div class="coach-form-actions">
+                <button type="submit" class="coach-submit-btn">Create Team</button>
+                <a href="{% url 'coach_dashboard' %}" class="coach-cancel-btn">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

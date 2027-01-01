@@ -1,0 +1,361 @@
+main {
+  padding: 40px 8%;
+}
+
+#tournament_registration,
+#my_schools,
+#my_teams {
+  background-color: #ffffff;
+  border: 1px solid #e2ddd3;
+  border-radius: 12px;
+  padding: 28px 32px;
+  box-shadow: 0 2px 10px rgba(16, 35, 59, 0.04);
+}
+
+#my_schools,
+#my_teams {
+  margin-top: 28px;
+}
+
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.coach_dashboard_headings {
+  color: #10233b;
+  font-size: 24px;
+  margin: 0 0 6px 0;
+}
+
+.coach_dashboard_text {
+  color: #566171;
+  font-size: 14.5px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+#find_tournaments_button {
+  background-color: #a62639;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#find_tournaments_button:hover {
+  background-color: #851c2c;
+}
+
+.registration-list {
+  overflow-x: auto;
+  border: 1px solid #e2ddd3;
+  border-radius: 10px;
+}
+
+.registration-list table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+  color: #1b2430;
+}
+
+.registration-list thead {
+  background-color: #faf8f4;
+  border-bottom: 1px solid #e2ddd3;
+}
+
+.registration-list th {
+  padding: 12px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #566171;
+  white-space: nowrap;
+}
+
+.registration-list td {
+  padding: 14px;
+  border-bottom: 1px solid #efebe3;
+  vertical-align: middle;
+}
+
+.registration-list tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.registration-list tbody tr:hover {
+  background-color: #fcfbf8;
+}
+
+.registration-list td:first-child {
+  font-weight: 600;
+  color: #10233b;
+}
+
+.registration-list td:nth-child(5) span {
+  display: inline-block;
+  background-color: #fef9ee;
+  color: #8a5a08;
+  border: 1px solid #f3dfb3;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.registration-list td:last-child button {
+  background-color: transparent;
+  color: #a62639;
+  border: 1px solid #a62639;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.registration-list td:last-child button:hover {
+  background-color: #a62639;
+  color: #ffffff;
+}
+
+.registration-list td:last-child span {
+  font-size: 13px;
+  color: #8c96a4;
+}
+
+.add_school_and_team {
+  background-color: #10233b;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.add_school_and_team:hover {
+  background-color: #1d3554;
+}
+
+.school-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.school-card {
+  background-color: #faf8f4;
+  border: 1px solid #e2ddd3;
+  border-radius: 10px;
+  padding: 20px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.school-card-info h4 {
+  margin: 0 0 6px 0;
+  color: #10233b;
+  font-size: 18px;
+}
+
+.school-meta {
+  margin: 0;
+  color: #566171;
+  font-size: 14px;
+}
+
+.card-remove-btn {
+  background-color: transparent;
+  color: #a62639;
+  border: 1px solid #a62639;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.card-remove-btn:hover {
+  background-color: #a62639;
+  color: #ffffff;
+}
+
+.team-card-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.team-card-title-row h4 {
+  margin: 0;
+}
+
+.team-division-pill {
+  display: inline-block;
+  background-color: #eef2f7;
+  color: #10233b;
+  border: 1px solid #d5dee9;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Coach Add School / Add Team Forms */
+.coach-form-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16px 0 40px 0;
+}
+
+.coach-form-card {
+  width: 100%;
+  max-width: 520px;
+  background-color: #ffffff;
+  border: 1px solid #e2ddd3;
+  border-radius: 14px;
+  padding: 32px 36px;
+  box-shadow: 0 4px 18px rgba(16, 35, 59, 0.06);
+}
+
+.back-link {
+  display: inline-block;
+  color: #566171;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 14px;
+}
+
+.back-link:hover {
+  color: #10233b;
+  text-decoration: underline;
+}
+
+.coach-form-eyebrow {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #a62639;
+  margin-bottom: 8px;
+}
+
+.coach-form-card h2 {
+  margin: 0 0 8px 0;
+  font-size: 26px;
+  color: #10233b;
+}
+
+.coach-form-subtitle {
+  margin: 0 0 24px 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #566171;
+}
+
+.coach-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.coach-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.coach-form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #10233b;
+}
+
+.required-star {
+  color: #a62639;
+}
+
+.coach-form-group input,
+.coach-form-group select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 13px;
+  border: 1px solid #d5cfc2;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  color: #1b2430;
+  background-color: #faf8f4;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.coach-form-group input:focus,
+.coach-form-group select:focus {
+  outline: none;
+  border-color: #10233b;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(16, 35, 59, 0.1);
+}
+
+.coach-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.coach-submit-btn {
+  background-color: #10233b;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.coach-submit-btn:hover {
+  background-color: #1d3554;
+}
+
+.coach-cancel-btn {
+  text-decoration: none;
+  color: #566171;
+  border: 1px solid #d5cfc2;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.coach-cancel-btn:hover {
+  border-color: #10233b;
+  color: #10233b;
+}

@@ -1,0 +1,39 @@
+{% extends "shared.html" %}
+{% load static %}
+
+{% block title %}Add School — TNQB{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'style_coachdashboard.css' %}?v=7">{% endblock %}
+
+{% block content %}
+<div class="coach-form-page">
+    <div class="coach-form-card">
+        <a href="{% url 'coach_dashboard' %}" class="back-link">&larr; Back to Coach Dashboard</a>
+        <span class="coach-form-eyebrow">Coach Portal</span>
+        <h2>Add School Profile</h2>
+        <p class="coach-form-subtitle">Enter your school's details for TNQB tournament registrations.</p>
+
+        <form action="{% url 'coach_add_school' %}" method="post" class="coach-form">
+            {% csrf_token %}
+            <div class="coach-form-group">
+                <label for="profile_school_name">School Name <span class="required-star">*</span></label>
+                <input type="text" id="profile_school_name" name="profile_school_name" placeholder="e.g., Oak Ridge High School" required>
+            </div>
+
+            <div class="coach-form-group">
+                <label for="profile_city">City</label>
+                <input type="text" id="profile_city" name="profile_city" placeholder="e.g., Oak Ridge, TN">
+            </div>
+
+            <div class="coach-form-group">
+                <label for="profile_phone">Contact Phone</label>
+                <input type="tel" id="profile_phone" name="profile_phone" placeholder="e.g., (865) 555-0142">
+            </div>
+
+            <div class="coach-form-actions">
+                <button type="submit" class="coach-submit-btn">Save School</button>
+                <a href="{% url 'coach_dashboard' %}" class="coach-cancel-btn">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

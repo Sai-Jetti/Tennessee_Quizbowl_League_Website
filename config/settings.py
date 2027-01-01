@@ -152,6 +152,8 @@ STORAGES = {
 }
 
 LOGIN_URL = 'sign_in'
+SESSION_COOKIE_NAME = 'tnqb_sessionid'
+CSRF_COOKIE_NAME = 'tnqb_csrftoken'
 
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')

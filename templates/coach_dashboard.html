@@ -1,0 +1,124 @@
+{% extends "shared.html" %}
+{% load static %}
+{% block title %}Coach Dashboard — TNQB{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'style_coachdashboard.css' %}?v=6">{% endblock %}
+
+{% block content %}
+<section id="tournament_registration">
+    <div class="section-header-row">
+        <div>
+            <h3 class="coach_dashboard_headings">Tournament Registrations</h3>
+            <p class="coach_dashboard_text">Pending registrations can be withdrawn here; reviewed entries require administrator assistance.</p>
+        </div>
+        <a href="{% url 'tournaments' %}">
+            <button id="find_tournaments_button">Find Open Tournaments</button>
+        </a>
+    </div>
+
+    <div class="registration-list">
+        <table>
+            <thead>
+                <tr>
+                    <th>Tournament</th>
+                    <th>Date</th>
+                    <th>Team</th>
+                    <th>Division</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                    <th>Submitted</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Sample Tennessee Invitational</td>
+                    <td>Jan 16, 2027</td>
+                    <td>Oak Ridge A</td>
+                    <td>High School</td>
+                    <td><span>Pending</span></td>
+                    <td>Bringing 2 buzzer systems</td>
+                    <td>Jan 1, 2027</td>
+                    <td>
+                        <form method="post" action="">
+                            {% csrf_token %}
+                            <button type="submit">Withdraw</button>
+                        </form>
+                    </td>
+                </tr>
+                <!--2nd example need to delete once connected to django-->
+                <tr>
+                    <td>Volunteer State Classic</td>
+                    <td>Feb 6, 2027</td>
+                    <td>Oak Ridge B</td>
+                    <td>High School</td>
+                    <td><span>Confirmed</span></td>
+                    <td>—</td>
+                    <td>Dec 20, 2026</td>
+                    <td>
+                        <span>Contact admin to change</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section id="my_schools">
+    <div class="section-header-row">
+        <div>
+            <h3 class="coach_dashboard_headings">My Schools</h3>
+            <p class="coach_dashboard_text">Manage your school profile and contact information.</p>
+        </div>
+        <a href="{% url 'coach_add_school' %}">
+            <button class="add_school_and_team">+ Add School</button>
+        </a>
+    </div>
+
+    <div class="school-card-grid">
+        <div class="school-card">
+            <div class="school-card-info">
+                <h4>Oak Ridge High School</h4>
+                <p class="school-meta">Oak Ridge, TN &bull; (865) 555-0142</p>
+            </div>
+            <div class="school-card-actions">
+                <form method="post" action="">
+                    {% csrf_token %}
+                    <button type="submit" class="card-remove-btn">Remove School</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="my_teams">
+    <div class="section-header-row">
+        <div>
+            <h3 class="coach_dashboard_headings">My Teams</h3>
+            <p class="coach_dashboard_text">Manage your school's competing teams and rosters.</p>
+        </div>
+        <a href="{% url 'coach_add_team' %}">
+            <button class="add_school_and_team">+ Add Team</button>
+        </a>
+    </div>
+
+    <div class="school-card-grid">
+        <div class="school-card">
+            <div class="school-card-info">
+                <div class="team-card-title-row">
+                    <h4>Oak Ridge A</h4>
+                    <span class="team-division-pill">High School</span>
+                </div>
+                <p class="school-meta">4 players &bull; Alice J., Bob K., Carol M., David R.</p>
+            </div>
+            <div class="school-card-actions">
+                <form method="post" action="">
+                    {% csrf_token %}
+                    <button type="submit" class="card-remove-btn">Remove Team</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}
